@@ -6,6 +6,7 @@ import { HOST_ORIGIN } from '../lib/host-config';
 import JobCard from './JobCard';
 import JobDetails from './JobDetails';
 import Filters from './Filters';
+import AnnouncementBanner from './AnnouncementBanner';
 import { JOBS_LOAD_ERROR_MESSAGE, loadJobs, type RequestError } from '../lib/jobs-load';
 import { captureClientException } from '../lib/monitoring';
 import { isTrustedParentMessage, parseTrustedRedirectUrl } from '../lib/message-security';
@@ -333,6 +334,9 @@ function OpportunityBoard() {
                 }}
             >
                 <div className="max-w-6xl mx-auto flex flex-col items-center relative z-10">
+                    <div className={`w-full justify-center ${isMobileDetailsView ? 'hidden sm:flex' : 'flex'}`}>
+                        <AnnouncementBanner />
+                    </div>
                     <div className={`w-full max-w-3xl text-center text-white ${isMobileDetailsView ? 'hidden sm:block mb-2' : 'mb-6'}`}>
                         <h1 className="text-3xl sm:text-4xl font-bold font-display leading-tight">Opportunity Board</h1>
                         <p className="text-base sm:text-lg font-semibold mt-2 text-white/85">Find your next role today</p>

@@ -6,6 +6,7 @@ import { HOST_ORIGIN } from '../lib/host-config';
 import JobCard from './JobCard';
 import JobDetails from './JobDetails';
 import Filters from './Filters';
+import AnnouncementBanner from './AnnouncementBanner';
 import { JOBS_LOAD_ERROR_MESSAGE, loadJobs, type RequestError } from '../lib/jobs-load';
 import { captureClientException } from '../lib/monitoring';
 import { isTrustedParentMessage, parseTrustedRedirectUrl } from '../lib/message-security';
@@ -304,7 +305,7 @@ function OpportunityBoard() {
 
 
     return (
-        <div id="opportunityboard-root" className="flex flex-col">
+        <div id="opportunityboard-root" className="group/board flex flex-col">
             {/* Header */}
             {/* <nav className="bg-white dark:bg-surface-dark border-b border-gray-200 dark:border-gray-800 py-4 px-4 sm:px-6 lg:px-8 z-50 relative">
                 <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -333,6 +334,9 @@ function OpportunityBoard() {
                 }}
             >
                 <div className="max-w-6xl mx-auto flex flex-col items-center relative z-10">
+                    <div className={`w-full justify-center ${isMobileDetailsView ? 'hidden sm:flex' : 'flex'}`}>
+                        <AnnouncementBanner />
+                    </div>
                     <div className={`w-full max-w-3xl text-center text-white ${isMobileDetailsView ? 'hidden sm:block mb-2' : 'mb-6'}`}>
                         <h1 className="text-3xl sm:text-4xl font-bold font-display leading-tight">Opportunity Board</h1>
                         <p className="text-base sm:text-lg font-semibold mt-2 text-white/85">Find your next role today</p>
@@ -411,11 +415,12 @@ function OpportunityBoard() {
 
             {/* Main Content */}
             <main className={`relative z-20 mx-auto flex w-full max-w-7xl flex-1 px-0 pb-12 sm:px-6 lg:px-8 ${isMobileDetailsView ? 'mt-0' : '-mt-20'}`}>
+                {/* The parent page caps the desktop iframe at 1400px, so the panel is shorter while the announcement shows. */}
                 <div className={`flex w-full flex-col bg-surface-light px-5 pb-10 shadow-[0_-10px_30px_rgba(15,23,42,0.08)] dark:bg-surface-dark sm:rounded-3xl sm:p-6 ${
                     usesEmbeddedMobileLayout ? 'min-h-0' : 'min-h-[520px]'
                 } ${
                     usesDesktopPaneLayout
-                        ? 'overflow-hidden lg:h-[820px] lg:shadow-2xl'
+                        ? 'overflow-hidden lg:h-[820px] lg:group-has-[[data-announcement]]/board:h-[640px] lg:shadow-2xl'
                         : 'overflow-visible'
                 } ${
                     isMobileDetailsView

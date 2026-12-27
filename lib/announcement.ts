@@ -25,7 +25,7 @@ export const ANNOUNCEMENT: Announcement | null = {
   deadline: 'Deadline for self-nominations: 22 January 2027',
   links: [
     { label: 'View Terms of Reference', href: 'https://drive.google.com/file/d/1UesZGVpQrdIgiXmpRCiQnnPWepZOYNSM/view?usp=drivesdk' },
-    { label: 'Submit Your Self-Nomination', href: 'https://airtable.com/appV2s2dQbWmw35ek/pagRyXEvm5ATDnajI/form', primary: true },
+    { label: 'Submit Your Self-Nomination', href: 'https://airtable.com/appjPc6Xdo1TUCwdi/pagwPcQiBcAYr0R2E/form', primary: true },
   ],
   // The end of 22 January in the last time zone on Earth (UTC-12).
   expiresAt: '2027-01-23T12:00:00Z',

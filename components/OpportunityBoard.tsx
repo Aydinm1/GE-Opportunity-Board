@@ -305,7 +305,7 @@ function OpportunityBoard() {
 
 
     return (
-        <div id="opportunityboard-root" className="flex flex-col">
+        <div id="opportunityboard-root" className="group/board flex flex-col">
             {/* Header */}
             {/* <nav className="bg-white dark:bg-surface-dark border-b border-gray-200 dark:border-gray-800 py-4 px-4 sm:px-6 lg:px-8 z-50 relative">
                 <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -415,11 +415,12 @@ function OpportunityBoard() {
 
             {/* Main Content */}
             <main className={`relative z-20 mx-auto flex w-full max-w-7xl flex-1 px-0 pb-12 sm:px-6 lg:px-8 ${isMobileDetailsView ? 'mt-0' : '-mt-20'}`}>
+                {/* The parent page caps the desktop iframe at 1400px, so the panel is shorter while the announcement shows. */}
                 <div className={`flex w-full flex-col bg-surface-light px-5 pb-10 shadow-[0_-10px_30px_rgba(15,23,42,0.08)] dark:bg-surface-dark sm:rounded-3xl sm:p-6 ${
                     usesEmbeddedMobileLayout ? 'min-h-0' : 'min-h-[520px]'
                 } ${
                     usesDesktopPaneLayout
-                        ? 'overflow-hidden lg:h-[820px] lg:shadow-2xl'
+                        ? 'overflow-hidden lg:h-[820px] lg:group-has-[[data-announcement]]/board:h-[640px] lg:shadow-2xl'
                         : 'overflow-visible'
                 } ${
                     isMobileDetailsView

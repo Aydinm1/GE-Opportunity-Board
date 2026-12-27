@@ -6,6 +6,7 @@ export function AnnouncementContent({ announcement }: { announcement: Announceme
   return (
     <section
       aria-label="Announcement"
+      data-announcement
       className="mb-8 w-full max-w-3xl rounded-xl bg-white px-5 py-4 text-center shadow-xl sm:px-6"
     >
       <h2 className="text-base font-bold leading-snug text-slate-950 font-display sm:text-lg">{announcement.title}</h2>
